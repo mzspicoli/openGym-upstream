@@ -114,4 +114,8 @@ keep both sides. Then run the three test suites and the pipeline.
 
 - `frontend/src/lib/csp.test.js` fails on this branch on purpose: the `/mcp-authorize` block sends no
   Content-Security-Policy (the mcp service sets its own). The workflow leaves that one file out.
+- `frontend/src/views/settings-pages.test.jsx` fails upstream in December since v1.4.6 ("every row on a
+  page is in the search": the Christmas rows Advent calendar and Shake for a snow globe are not in
+  the search index; upstream's own Tests run on v1.4.6 fails the same way). The workflow leaves it out;
+  put it back once upstream fixes it.
 - Do not commit `.env`, keys or data. The fork is public.
